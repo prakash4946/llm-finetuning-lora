@@ -45,7 +45,7 @@ def main() -> None:
     full_w = train_full_finetune(w0, x_train, y_train, epochs=40, lr=0.05)
     full_after = evaluate_logits(x_test @ full_w.T, y_test)
 
-    headline = ranks["4"]
+    headline = ranks["2"]  # matches the true rank of the synthetic delta
     results = {
         "data": "synthetic: labels from W0 + rank-2 delta; base W0 frozen for LoRA",
         "d_in": task["d_in"], "d_out": task["d_out"],
@@ -55,7 +55,7 @@ def main() -> None:
         "base_before_test": base_before,
         "lora_by_rank": ranks,
         "full_finetune_test_after": full_after,
-        "headline_rank4_trainable_fraction_of_full": round(
+        "headline_rank2_trainable_fraction_of_full": round(
             headline["trainable_parameters"] / w0.size, 4),
     }
     Path("results.json").write_text(json.dumps(results, indent=2))

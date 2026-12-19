@@ -16,8 +16,8 @@ from __future__ import annotations
 import numpy as np
 
 
-def make_task(d_in: int = 24, d_out: int = 6, true_rank: int = 2,
-              n_train: int = 4000, n_test: int = 1000, seed: int = 3,
+def make_task(d_in: int = 48, d_out: int = 8, true_rank: int = 2,
+              n_train: int = 6000, n_test: int = 1000, seed: int = 3,
               noise: float = 0.35, delta_scale: float = 1.6):
     """Return dict with base weight, true delta, and train/test splits."""
     rng = np.random.default_rng(seed)
