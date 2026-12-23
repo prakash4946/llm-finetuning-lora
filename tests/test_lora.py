@@ -57,5 +57,23 @@ class TestLoRA(unittest.TestCase):
         self.assertLess(error, 1e-10)
 
 
+
+class TestSecurityBounds(unittest.TestCase):
+    def test_peft_example_requires_pinned_revision(self):
+        import inspect
+        from src.hf_peft_example import build_peft_model
+        param = inspect.signature(build_peft_model).parameters["revision"]
+        self.assertIs(param.default, inspect.Parameter.empty)
+        with self.assertRaises(TypeError):
+            build_peft_model("gpt2")  # type: ignore[call-arg]
+        with self.assertRaises(ValueError):
+            build_peft_model("gpt2", revision="")
+
+    def test_peft_example_disables_remote_code(self):
+        from pathlib import Path
+        source = Path("src/hf_peft_example.py").read_text()
+        self.assertIn("trust_remote_code=False", source)
+        self.assertIn("revision=revision", source)
+
 if __name__ == "__main__":
     unittest.main()
